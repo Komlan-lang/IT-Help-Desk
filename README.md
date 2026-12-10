@@ -1,7 +1,6 @@
 # IT Help Desk and Ticket Management System
 
 A Django web application where users submit IT support tickets and technicians manage them.
-Built by Komlan Assogba for CS3620 (Weber State University).
 
 ## Features
 - Registration, login, and logout
@@ -31,3 +30,8 @@ Open http://127.0.0.1:8000
 2. Log in to /admin with the superuser account.
 3. Go to Groups, create a group named exactly `Technician`, and add that user to it.
 4. That user now sees the Technician Dashboard button.
+
+## Author
+Komlan Assogba
+CS3620 - Web Development, Weber State University
+GitHub: https://github.com/Komlan-lang
