@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+{% block title %}Ticket #{{ ticket.id }}{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h2 class="mb-0">#{{ ticket.id }} {{ ticket.title }}
+    <span class="badge bg-info text-dark fs-6 ms-2">{{ ticket.get_status_display }}</span>
+  </h2>
+  <a class="btn btn-outline-secondary" href="{% url 'tech_dashboard' %}">Back to dashboard</a>
+</div>
+
+<div class="row">
+  <div class="col-lg-7">
+    <div class="card mb-4">
+      <div class="card-body">
+        <p>{{ ticket.description|linebreaks }}</p>
+        <hr>
+        <div class="row">
+          <div class="col-md-6 mb-2"><strong>Submitted by</strong><br>{{ ticket.created_by.get_full_name|default:ticket.created_by.username }}</div>
+          <div class="col-md-6 mb-2"><strong>Submitted</strong><br>{{ ticket.created_at|date:"M d, Y g:i A" }}</div>
+          <div class="col-md-4"><strong>Category</strong><br>{{ ticket.get_category_display }}</div>
+          <div class="col-md-4"><strong>Priority</strong><br>{{ ticket.get_priority_display }}</div>
+          <div class="col-md-4"><strong>Location</strong><br>{{ ticket.location }}</div>
+        </div>
+      </div>
+    </div>
+
+    <h4>Conversation</h4>
+    {% include 'tickets/_conversation.html' %}
+
+    <div class="card mt-3">
+      <div class="card-body">
+        <form method="post">
+          {% csrf_token %}
+          {% for field in note_form %}
+            <div class="mb-3">
+              <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+              {{ field }}
+              {% for error in field.errors %}
+                <div class="text-danger small">{{ error }}</div>
+              {% endfor %}
+            </div>
+          {% endfor %}
+          <button class="btn btn-success" type="submit" name="add_note">Send reply</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-5">
+    <div class="card mb-4">
+      <div class="card-header">Manage ticket</div>
+      <div class="card-body">
+        <form method="post">
+          {% csrf_token %}
+          {% for field in manage_form %}
+            <div class="mb-3">
+              <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+              {{ field }}
+              {% for error in field.errors %}
+                <div class="text-danger small">{{ error }}</div>
+              {% endfor %}
+            </div>
+          {% endfor %}
+          <button class="btn btn-primary" type="submit" name="save_ticket">Save changes</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

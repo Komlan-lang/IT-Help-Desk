@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block title %}Technician Dashboard{% endblock %}
+
+{% block content %}
+<h2>Technician Dashboard</h2>
+<p class="text-muted">All submitted tickets</p>
+
+{% include 'tickets/_filters.html' %}
+
+{% if tickets %}
+<div class="table-responsive">
+  <table class="table table-striped align-middle">
+    <thead>
+      <tr>
+        <th>#</th><th>Title</th><th>Submitted by</th><th>Category</th>
+        <th>Priority</th><th>Status</th><th>Assigned to</th><th>Date</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for ticket in tickets %}
+      <tr>
+        <td>{{ ticket.id }}</td>
+        <td><a href="{% url 'tech_ticket_detail' ticket.pk %}">{{ ticket.title }}</a></td>
+        <td>{% include 'tickets/_person.html' with person=ticket.created_by link=True %}</td>
+        <td>{{ ticket.get_category_display }}</td>
+        <td>{{ ticket.get_priority_display }}</td>
+        <td>
+          <span class="badge
+            {% if ticket.status == 'open' %}bg-primary
+            {% elif ticket.status == 'in_progress' %}bg-warning text-dark
+            {% elif ticket.status == 'resolved' %}bg-success
+            {% else %}bg-secondary{% endif %}">
+            {{ ticket.get_status_display }}
+          </span>
+        </td>
+        <td>{% include 'tickets/_person.html' with person=ticket.assigned_to link=True %}</td>
+        <td>{{ ticket.created_at|date:"M d, Y g:i A" }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% elif has_filters %}
+<p class="text-muted">No tickets match your search or filters.</p>
+{% else %}
+<p>No tickets have been submitted yet.</p>
+{% endif %}
+{% endblock %}

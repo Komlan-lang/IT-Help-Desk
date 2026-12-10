@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block title %}My Profile{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-7">
+    <h2>My Profile</h2>
+
+    <div class="d-flex align-items-center gap-3 mb-4">
+      {% include 'tickets/_avatar.html' with person=user size=96 %}
+      <div>
+        <div class="fs-5">{{ user.get_full_name|default:user.username }}</div>
+        <div class="text-muted">@{{ user.username }}</div>
+      </div>
+    </div>
+
+    <form method="post" enctype="multipart/form-data">
+      {% csrf_token %}
+      {% include 'tickets/_form_fields.html' with form=user_form %}
+      {% include 'tickets/_form_fields.html' with form=profile_form %}
+      <button class="btn btn-primary" type="submit">Save profile</button>
+      <a class="btn btn-outline-secondary" href="{% url 'dashboard' %}">Cancel</a>
+    </form>
+  </div>
+</div>
+{% endblock %}

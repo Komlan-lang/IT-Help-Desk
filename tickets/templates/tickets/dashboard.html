@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block title %}My Tickets{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h2 class="mb-0">My Tickets</h2>
+  <a class="btn btn-primary" href="{% url 'ticket_create' %}">+ New Ticket</a>
+</div>
+
+{% include 'tickets/_filters.html' %}
+
+{% if tickets %}
+<div class="table-responsive">
+  <table class="table table-striped align-middle">
+    <thead>
+      <tr>
+        <th>Title</th><th>Category</th><th>Priority</th><th>Date</th><th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for ticket in tickets %}
+      <tr>
+        <td><a href="{% url 'ticket_detail' ticket.pk %}">{{ ticket.title }}</a></td>
+        <td>{{ ticket.get_category_display }}</td>
+        <td>{{ ticket.get_priority_display }}</td>
+        <td>{{ ticket.created_at|date:"M d, Y g:i A" }}</td>
+        <td>
+          <span class="badge
+            {% if ticket.status == 'open' %}bg-primary
+            {% elif ticket.status == 'in_progress' %}bg-warning text-dark
+            {% elif ticket.status == 'resolved' %}bg-success
+            {% else %}bg-secondary{% endif %}">
+            {{ ticket.get_status_display }}
+          </span>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% elif has_filters %}
+<p class="text-muted">No tickets match your search or filters.</p>
+{% else %}
+<p>You have not submitted any tickets yet.</p>
+{% endif %}
+{% endblock %}

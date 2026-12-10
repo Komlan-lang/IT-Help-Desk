@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}{{ person.get_full_name|default:person.username }}{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <div class="card">
+      <div class="card-body">
+        <div class="d-flex align-items-center gap-3 mb-3">
+          {% include 'tickets/_avatar.html' with person=person size=96 %}
+          <div>
+            <h3 class="mb-0">{{ person.get_full_name|default:person.username }}</h3>
+            <div class="text-muted">@{{ person.username }}</div>
+            <span class="badge bg-secondary">{% if person_is_technician %}IT Technician{% else %}User{% endif %}</span>
+          </div>
+        </div>
+        <p class="mb-1"><strong>Email:</strong> {{ person.email|default:"Not provided" }}</p>
+        <p class="mb-1"><strong>Phone:</strong> {{ person.profile.phone|default:"Not provided" }}</p>
+        <p class="mb-0"><strong>Department:</strong> {{ person.profile.department|default:"Not provided" }}</p>
+      </div>
+    </div>
+    <a class="btn btn-outline-secondary mt-3" href="javascript:history.back()">Back</a>
+  </div>
+</div>
+{% endblock %}

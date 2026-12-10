@@ -1,0 +1,29 @@
+<div id="conversation">
+  {% for update in ticket.updates.all %}
+    <div class="d-flex mb-2 {% if update.author == user %}justify-content-end{% else %}justify-content-start{% endif %}">
+      <div class="p-3 rounded-3 {% if update.author == user %}bg-primary text-white{% else %}bg-light border{% endif %}" style="max-width: 80%;">
+        <div>{{ update.note|linebreaksbr }}</div>
+        <small class="{% if update.author == user %}text-white-50{% else %}text-muted{% endif %}">
+          {% if update.author == user %}You{% else %}{{ update.author.get_full_name|default:update.author.username }}{% endif %}
+          ({% if update.author == ticket.created_by %}User{% else %}IT{% endif %})
+          · {{ update.created_at|date:"M d, g:i A" }}
+        </small>
+      </div>
+    </div>
+  {% empty %}
+    <p class="text-muted">No messages yet.</p>
+  {% endfor %}
+</div>
+
+<script>
+  setInterval(async () => {
+    try {
+      const res = await fetch(window.location.href);
+      const html = await res.text();
+      const doc = new DOMParser().parseFromString(html, 'text/html');
+      const fresh = doc.getElementById('conversation');
+      const current = document.getElementById('conversation');
+      if (fresh && current) current.innerHTML = fresh.innerHTML;
+    } catch (e) {}
+  }, 10000);
+</script>

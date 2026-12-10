@@ -1,0 +1,16 @@
+{% if person %}
+  <span class="d-inline-flex align-items-center gap-2">
+    {% include 'tickets/_avatar.html' with person=person size=28 %}
+    {% if link %}
+      <a href="{% url 'profile_view' person.pk %}" class="text-decoration-none">{{ person.get_full_name|default:person.username }}</a>
+    {% else %}
+      <span>{{ person.get_full_name|default:person.username }}</span>
+    {% endif %}
+  </span>
+{% else %}
+  <span class="d-inline-flex align-items-center gap-2 text-muted">
+    <span class="d-inline-flex align-items-center justify-content-center rounded-circle border"
+          style="width: 28px; height: 28px; border-style: dashed !important;">?</span>
+    Unassigned
+  </span>
+{% endif %}

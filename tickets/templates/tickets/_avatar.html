@@ -1,0 +1,15 @@
+{% load avatars %}
+{% with url=person|photo_url %}
+  {% if url %}
+    <img src="{{ url }}" alt="{{ person.get_full_name|default:person.username }}"
+         title="{{ person.get_full_name|default:person.username }}"
+         class="rounded-circle border border-2 border-white flex-shrink-0"
+         style="--s: {{ size|default:36 }}px; width: var(--s); height: var(--s); object-fit: cover;">
+  {% else %}
+    <span class="d-inline-flex align-items-center justify-content-center rounded-circle fw-semibold border border-2 border-white flex-shrink-0 {{ person|avatar_color }}"
+          style="--s: {{ size|default:36 }}px; width: var(--s); height: var(--s); font-size: calc(var(--s) * 0.4);"
+          title="{{ person.get_full_name|default:person.username }}">
+      {{ person|initials }}
+    </span>
+  {% endif %}
+{% endwith %}
